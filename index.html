@@ -506,9 +506,9 @@
             margin-top: 40px;
         }
         #characterofdialogue {
-            width: if(media(width > 600px):350px; else: 200px);
-            height: if(media(width > 600px):350px; else: 200px);
-            flex: if(media(width > 600px): 0 0 350px; else: 0 0 200px);
+            width: 350px;
+            height: 350px;
+            flex: 0 0 350px;
             object-fit: cover;
             pointer-events: none;
             transform: translateX(-50%);
@@ -517,7 +517,7 @@
             display: flex;
             z-index: 100;
             opacity: 0;
-            left: if(media(width > 600px): 72%; else: 50%;);
+            left: 72%;
         }
         #vinyl {
             place-self: center;
