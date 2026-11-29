@@ -194,3 +194,4 @@ e, agora, 98%. so falta mais um desenho, são 9:23. acho que vou atualizar ainda
 - backgrounds de todas as materias;
 - refatorei a aparencia da seção de atividades, e adicionei uma animção pra a mudança de atividades;
 - correção de muitos bugs.
+\ Acabei não documentando, mas eu terminei ainda no mesmo dia! (mas com alguns pequenos bugs e escolhas duvidosas, que ajeitei no dia seguinte). Divirta-se vendo o Portfolio!
