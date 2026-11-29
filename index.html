@@ -28,8 +28,11 @@
            justify-content: center;
            transition: all 0.4s ease; overflow: hidden;
            font-variant-numeric: tabular-nums;
+           scrollbar-color: rgb(255, 255, 255, 0.35) transparent;
+           scrollbar-width: thin;
+           overflow-x: hidden;
         }
-        html {scrollbar-width: none; background: white; scroll-behavior: smooth;}
+            html { background: white; scroll-behavior: smooth;}
         body {
             height: 100%;
             display: block;
@@ -406,8 +409,8 @@
             50% {transform: scale(1.75) rotate(-270deg)}
         }
         .textsectionbase {
+            overflow-x: hidden!important;
             overflow: scroll!important;
-            scrollbar-width: none;
             outline: 3px solid rgb(0,0,0,0.89);
             transition: transform 0.4s ease, opacity 0.4s ease;
             cursor: cell;
@@ -496,7 +499,6 @@
             corner-shape: scoop;
             border-radius: 20px;
             overflow: scroll!important;
-            scrollbar-width: none;
         }
         #dialoguetext {
             margin-left: 30px;
@@ -560,7 +562,6 @@
             color: white;
             border-radius: 20px;
             overflow: visible!important;
-            scrollbar-width: none;
         }
         #Settings {
             scroll-behavior: smooth;
@@ -646,12 +647,26 @@
             background: rgba(0, 0, 0, 0.9);
             z-index: 110;
         }
+        #gear[data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            font-family: 'Press Start 2P', serif;
+            font-size: 12px;
+            overflow: visible;
+            position: fixed;
+            top: 60px;
+            right: 10px;
+            left: auto;
+            border-radius: 10px;
+            background: black;
+            border: 2px solid white;
+            outline: 2px solid black;
+            padding: 10px 10px;
+        }
         #gear img {
             width: 20px;
             height: 20px;
         }
         #gear:hover img{
-           
             transform: rotate(180deg) scale(1.3);
         }
         #gear:hover {
@@ -752,7 +767,6 @@
           max-width: 35%;
           height: 80%;
           overflow: scroll!important;overflow-x: hidden!important;
-          scrollbar-width: none;
         }
         .paper:hover {
             transform: scale(1.1);
@@ -807,7 +821,6 @@
             transform: rotateX(30deg) translateY(10px);
             box-shadow: 0px 5px 0 2px rgb(34, 38, 48);
         }
-        
         hr {height: 1px; max-height: 1px;}
     </style>
 </head>
@@ -920,12 +933,12 @@
         </div>
         <div id="texto2" style="display:none;">
          <h1>CONQUISTAS</h1><hr><br>
-         <p>Passar na Gratuidade SESI</p>
-         <small>(ensino médio)</small><br>
+         <p>Passar na Gratuidade SESI;</p>
+         <p>Ser Batizado nas águas;</p>
           <p>Falar Inglês</p>
-         <small>(Nivel B1 em 2021)</small><br>
+         <small>(Nivel B1 em 2021);</small><br>
           <p>Ganhar em uma Olímpiada do Passaporte Idiomas</p>
-          <small>(e ganhei uma medalha)</small><br>
+          <small>(e ganhei uma medalha);</small><br>
           <span>Participar do SESI no Mundo</span>
          <span><small>(intercámbio para o canadá!)</small></span>
         </div>
@@ -1042,7 +1055,7 @@
 <button class="closebutton" onmouseenter="buttonsoundhandle(hoversfx)" onclick="materiasclose()">X</button>
         </div>
     
-  <button title="Musica 30%, Efeitos Sonoros 50%" style="font-size: 20px;" id="gear"
+  <button data-tooltip="Musica 30%, Efeitos Sonoros 50% | Teclas" style="font-size: 20px;" id="gear"
     onmouseenter="buttonsoundhandle(hoversfx)" 
     onclick="if (Settings.style.display == 'grid'){closesettings();} else Settings.style.display = 'grid'; buttonsoundhandle(clicksfx)">
         <img src="https://file.garden/aq_0Fg8cibtOL7XF/gear.png"></button>
@@ -1559,7 +1572,7 @@
         disbeliefsong.volume = parseFloat(volumeslider.value) / 100;
         horrorsong.volume = parseFloat(volumeslider.value) / 100;
         charasong.volume = parseFloat(volumeslider.value) / 100;
-        document.getElementById('gear').title = `Musica ${volumeslider.value}%, Efeitos Sonoros ${sfxslider.value}%`;
+        gear.dataset.tooltip = `Musica ${volumeslider.value}%, Efeitos Sonoros ${sfxslider.value}% | Teclas`;
         volumeread.innerText = parseFloat(volumeslider.value) + '%';});
 
 
@@ -1629,7 +1642,7 @@
         asgoretalksfx.volume = parseFloat(sfxslider.value) / 100;
         runningsfx.volume = parseFloat(sfxslider.value) / 100;
         theanimationitself.volume = parseFloat(sfxslider.value) / 100;
-        document.getElementById('gear').title = `Musica ${volumeslider.value}%, Efeitos Sonoros ${sfxslider.value}%`;
+        gear.dataset.tooltip = `Musica ${volumeslider.value}%, Efeitos Sonoros ${sfxslider.value}% | Teclas`;
         sfxread.innerText = parseFloat(sfxslider.value) + '%';});
 
         let firstTimeSkipping = true;
@@ -1686,7 +1699,7 @@
             document.body.style.pointerEvents = 'none';
             dialoguebox.style.pointerEvents = 'auto';
             Settings.style.pointerEvents = 'auto';
-            document.getElementById('gear').style.pointerEvents = 'auto';
+            gear.style.pointerEvents = 'auto';
             dialogueholder.style.opacity = '1';
             dialoguebox.style.opacity = '1';
             characterofdialogue.style.opacity = '1';
@@ -1873,7 +1886,7 @@
         else if (e.key === 'ArrowLeft' && materiaAtual.innerHTML !== 'ok') {buttonsoundhandle(clicksfx); if (CurrentUnity === 1) {CurrentUnity = 4; askForContent(materiaAtual.innerHTML);} else {CurrentUnity--; askForContent(materiaAtual.innerHTML)}}
     else if (e.key === 'ArrowRight' && materiaAtual.innerHTML !== 'ok') {buttonsoundhandle(clicksfx); if (CurrentUnity === 4) {CurrentUnity = 1; askForContent(materiaAtual.innerHTML);} else {CurrentUnity++; askForContent(materiaAtual.innerHTML)}}
         else if (e.key === 'F11' || e.key === 'Shift' || e.key === 'Control' || e.key === 'CapsLock' || e.key === 'Escape' ||e.key === 'Alt' || e.key === 'Tab' || e.key === 'Enter') {} else
-        {document.getElementById('gear').click(); setTimeout(() => {document.getElementById('go').click()}, 500);}
+        {gear.click(); setTimeout(() => {document.getElementById('go').click()}, 500);}
     
         } else if (!PortfolioInitiated) {instrucoes.innerHTML = 'ainda não! começa primeiro.'; setTimeout(() => {instrucoes.innerHTML = o;}, 3000);}});
         
