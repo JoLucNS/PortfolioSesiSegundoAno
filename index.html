@@ -736,19 +736,26 @@
             position: absolute;
             corner-shape: scoop;
             border-radius: 20px;
-        } .chooseuni {backdrop-filter: none;}
+        }
         .Activities {transition: transform 0.4s ease!important;}
         #chooseuni {
+            overflow-x: scroll!important;
+            border:none;
+            outline: none;
+            border-bottom: 3px white solid;
             gap: 20px;
-            display: -ms-inline-grid;
+            display: inline-flex;
             height: 5%;
             width: 100%;
-            top: 2%;
+            top: 0;
+            z-index: 6;
+            justify-content: center;
+            transform: translateX(-50%);
             corner-shape: initial;
             border-radius: 0;
         }
         #chooseuni > * {
-            padding: 10px 10px;
+            padding: 3px 3px;
             corner-shape: initial;
         }
         .paper {
@@ -780,7 +787,7 @@
             position: fixed;
             top:50%;
             left: 50%;
-            transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%) if(media(width < 960px): scale(0.35); else: scale(1));
             z-index: 99;
         }
         .paper::selection {
