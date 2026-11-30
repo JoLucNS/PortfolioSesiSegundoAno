@@ -774,6 +774,15 @@
         .paper img:hover {
             transform: scale(1.45);
         }
+        .img-clicked {
+            width: 960px;
+            height: 540px;
+            position: fixed;
+            top:50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 99;
+        }
         .paper::selection {
             background-color: rgba(228, 208, 144, 0.601);
             text-shadow: 0 0 1px black;
@@ -1072,6 +1081,9 @@
 <video src="https://file.garden/aq_0Fg8cibtOL7XF/DustIntroFinal-mp3.mp4" width="0" height="0" preload="auto" muted style="display: none;"></video>
 
     <script>
+        let imageshowcase = null;
+        let imageshowcase2 = null;
+
         setTimeout(() => {
         if (isFirefox || isMobile) {
             document.getElementById('senaiBotao').style.animation = 'none';
@@ -1087,6 +1099,7 @@
             document.getElementById('naturezaBotao').style.animation = 'none'
             document.getElementById('naturezaBotao').style.transform = 'scale(1)';
         }}, 100);
+        
         const theanimationitself = document.getElementById("theanimationitself");
         const ActivitiesHold = document.getElementById("ActivitiesHold");
         const Activities = document.getElementById("Activities");
@@ -1360,6 +1373,35 @@
         let CurrentUnity = 1;
 
         const papers = document.getElementsByClassName('paper');
+
+        activityimage1.addEventListener('click', () => {
+         imageshowcase = document.createElement('img');
+         duration.innerHTML = 'clique para fechar <br> <span style="opacity: 0.7; font-size: 12px;">ou pressione X</span>';
+         duration.style.display = 'grid';
+         duration.style.opacity = '1'
+         imageshowcase.className = 'img-clicked';
+         intro.style.display = 'block';
+         intro.style.background = 'rgb(0,0,0,0.6)';
+         imageshowcase.src = activityimage1.src;
+         document.body.appendChild(imageshowcase);
+         imageshowcase.addEventListener('click', () => {imageshowcase.remove(); intro.style.display ='none'; duration.style.display = 'none';
+         duration.style.opacity = '0'});
+        });
+         activityimage2.addEventListener('click', () => {
+         imageshowcase2 = document.createElement('img');
+         duration.innerHTML = 'clique para fechar <br> <span style="opacity: 0.7; font-size: 12px;">ou pressione X</span>';
+         duration.style.display = 'grid';
+         duration.style.opacity = '1'
+         imageshowcase2.className = 'img-clicked';
+         intro.style.display = 'block';
+         intro.style.background = 'rgb(0,0,0,0.6)';
+         imageshowcase2.src = activityimage2.src;
+         document.body.appendChild(imageshowcase2);
+         imageshowcase2.addEventListener('click', () => {imageshowcase2.remove(); intro.style.display ='none'; intro.style.display ='none'; duration.style.display = 'none';
+         duration.style.opacity = '0'});
+        });
+
+        
 
         function askForContent(v) {
             materiaAtual.innerHTML = v;
@@ -1877,12 +1919,16 @@
             {Settings.style.display = 'grid';} else {closesettings();}
             
         } else if (e.key === 'X' || e.key === 'x' || e.key === 'Backspace') {
+            e.preventDefault();
+            if (!dialogueOnScreen){
             if (Settings.style.display === 'grid') {Settings.style.display = 'none'}
             else if (pulomenu.style.display === 'flex') {closepulo()}
+            else if (imageshowcase !== null || imageshowcase2 !== null) {imageshowcase?.remove(); intro.style.display = 'none'; imageshowcase2?.remove(); intro.style.display ='none'; duration.style.display = 'none';
+         duration.style.opacity = '0'}
             else if (Activities.style.display === 'grid') {MateriaHide()}
             else if (sbtexthold.style.display === 'grid') {sobremimdeactive()}
            
-            else if (espaco.style.display === 'grid') {materiasclose()};
+            else if (espaco.style.display === 'grid') {materiasclose()};}
             
         }
         else if (e.key === 'ArrowLeft' && secondbackground.style.transform === "translate(-50%, -50%) translateY(0%)") {e.preventDefault(); backwards();} 
