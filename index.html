@@ -921,12 +921,15 @@
         <section class="smallsection">
         <p style="font-size: 14px;">X = Voltar</p></section>
         <section class="smallsection">
+        <p style="font-size: 14px;">S = Creditos de musica</p></section>
+        <section class="smallsection">
         <p style="font-size: 14px;">C = Configurações</p></section>
 
         <section class="smallsection" id="pressionaveis">
             <button class="press" onclick="if (pulomenu.style.display == 'flex') {closepulo();} else{
                 openpulo();}">T</button>
             <button class="press" onclick="closesettings()">C</button>
+            <button class="press" onclick="if(musicCredits.style.display==='none'){songdisplayShow();}else{songdisplayHide()}">S</button>
         </section>
 
        </section>
@@ -945,8 +948,8 @@
             <div id="texto1">
          <p>Meu nome é João Lucas, e tenho 16 anos, nasci em 02/01/2010. 
             Meu curso no SESI é automação industrial, e comecei a estudar na unidade do Cabo ano passado.
-             Eu amo meus amigos, a minha família, gosto de jogar, desenhar e, acima de tudo, amo e sirvo a 
-             <span>Jesus</span>.</p>
+             Eu amo meus amigos, a minha família, gosto de jogar, desenhar e, acima de tudo, amo a 
+             <span>Deus</span>.</p>
              <img width="243px" height="180px" src="https://file.garden/aq_0Fg8cibtOL7XF/13%20(6).png">
         </div>
         <div id="texto2" style="display:none;">
@@ -1914,9 +1917,10 @@
                 e.preventDefault();
                 if (pulomenu.style.display == 'flex') {closepulo();} else{
                 openpulo();}
-            } else if (e.key === 'F' || e.key === 'f') {
+            } else if (e.key === 'S' || e.key === 's') {
                 e.preventDefault();
-                alert('ainda não foi feito');
+                if (musicCredits.style.display === 'none') {
+                songdisplayShow();} else {songdisplayHide();}
             } else if (e.key === 'z' || e.key === 'Z') {
                 if (dialogueOnScreen) {
                 dialoguedesummon(); } else {}
